@@ -1,0 +1,30 @@
+# Initial rooms
+A = "Dirty"
+B = "Dirty"
+
+location = "A"
+
+while A == "Dirty" or B == "Dirty":
+
+    print("Current Location:", location)
+
+    if location == "A":
+
+        if A == "Dirty":
+            print("Action: Suck")
+            A = "Clean"
+        else:
+            print("Action: Move Right")
+            location = "B"
+
+    else:
+
+        if B == "Dirty":
+            print("Action: Suck")
+            B = "Clean"
+        else:
+            print("Action: Move Left")
+            location = "A"
+
+print("Final Status:", A, B)
+print("Both Rooms are Clean")
