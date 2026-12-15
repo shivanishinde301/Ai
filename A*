@@ -1,0 +1,81 @@
+
+import heapq
+
+# Initial state and goal state
+start = (1, 2, 3,
+         4, 0, 6,
+         7, 5, 8)
+
+goal = (1, 2, 3,
+        4, 5, 6,
+        7, 8, 0)
+
+# Heuristic: Count misplaced tiles
+def heuristic(state):
+    count = 0
+
+    for i in range(9):
+        if state[i] != 0 and state[i] != goal[i]:
+            count += 1
+
+    return count
+
+
+# A* Search Algorithm
+def astar():
+
+    queue = [(0, start, 0)]
+    visited = set()
+
+    while queue:
+
+        f, state, cost = heapq.heappop(queue)
+
+        # Check goal
+        if state == goal:
+            print("Goal Reached!")
+            print("Total Moves:", cost)
+            return
+
+        if state in visited:
+            continue
+
+        visited.add(state)
+
+        # Find empty space
+        zero = state.index(0)
+
+        # Possible movements
+        for move in [-3, 3, -1, 1]:
+
+            new = zero + move
+
+            # Check valid position
+            if new < 0 or new >= 9:
+                continue
+
+            if move == -1 and zero % 3 == 0:
+                continue
+
+            if move == 1 and zero % 3 == 2:
+                continue
+
+            # Swap tiles
+            temp = list(state)
+            temp[zero], temp[new] = temp[new], temp[zero]
+
+            new_state = tuple(temp)
+
+            if new_state not in visited:
+
+                g = cost + 1
+                h = heuristic(new_state)
+
+                f = g + h
+
+                heapq.heappush(queue, (f, new_state, g))
+
+
+# Run the program
+astar()
+
