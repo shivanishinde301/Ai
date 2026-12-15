@@ -1,0 +1,19 @@
+# Tower of Hanoi by state space search 
+
+
+def hanoi(n, A, B, C):
+
+    if n == 1:
+        print("Move disk from", A, "to", C)
+        return
+
+    hanoi(n-1, A, C, B)
+
+    print("Move disk from", A, "to", C)
+
+    hanoi(n-1, B, A, C)
+
+
+n = 3
+
+hanoi(n, 'A', 'B', 'C')
