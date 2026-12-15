@@ -1,0 +1,36 @@
+
+J1 = 4
+J2 = 3
+GOAL = 2
+
+visited = set()
+
+def dfs(x, y):
+    print("State:", x, y)
+
+    if x == GOAL or y == GOAL:
+        print("Goal Reached!")
+        return True
+
+    if (x, y) in visited:
+        return False
+
+    visited.add((x, y))
+
+    states = [
+        (J1, y),
+        (x, J2),
+        (0, y),
+        (x, 0),
+        (x-min(x, J2-y), y+min(x, J2-y)),
+        (x+min(y, J1-x), y-min(y, J1-x))
+    ]
+
+    for a, b in states:
+        if (a, b) not in visited:
+            if dfs(a, b):
+                return True
+
+    return False
+
+dfs(0, 0)
